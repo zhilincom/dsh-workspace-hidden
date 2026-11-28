@@ -24,19 +24,39 @@
 
 ### 命令行安装（推荐）
 
+`dsh plugin` 的 `--profile <name>` 是**必填项**，省略会报 `error: required option '--profile <name>' not specified`。请按实际的运行方式选择 profile：
+
 ```bash
-dsh plugin add "github:zhilincom/dsh-workspace-hidden"
+# 桌面版（Desktop profile）
+dsh plugin --profile desktop add "github:zhilincom/dsh-workspace-hidden"
+
+# 浏览器 Web（web profile，由 dsh web 启动）
+dsh plugin --profile web add "github:zhilincom/dsh-workspace-hidden"
 ```
 
-安装后**重新加载页面**（Ctrl+R 或重开窗口），插件在页面加载时注入。
+说明：
+
+- `--profile` 的值是 `~/.dsh/profiles`（Windows：`%USERPROFILE%\.dsh\profiles`）下的目录名；自建 profile（如 `tui`）换成对应名称即可，首次使用会自动初始化；
+- `desktop` 是桌面版的保留 profile：需先启动过一次桌面版完成初始化，并在执行命令前**完全退出桌面版**，否则会提示 `Open DeepSeek Harness Desktop once to initialize its profile, then fully quit it before running dsh plugin --profile desktop.`；
+- 桌面版随附的 `dsh` 命令使用安装包内置的 pnpm 执行安装，无需另装；以其他方式安装的 `dsh` 需要 PATH 中有 pnpm；
+- 本包声明了 `dsh.bundle`，安装成功后会自动追加到该 profile 的 `dsh.profile.bundles`，无需手动启用；
+- 若 pnpm 因构建脚本拦截而失败（本插件没有 `prepare` 脚本，通常不会遇到），按命令输出的提示把 `allowBuilds` 键加入该 profile 的 `pnpm-workspace.yaml` 后重试。
+
+安装完成后**重启 DSH**（桌面版完全退出后重新打开；`dsh web` 需重启服务），让新的 bundle 层与客户端插件在启动时加载。本插件仅在 Desktop profile 实测通过，web profile 未验证。
 
 ### 界面安装
 
 1. 打开 DSH 的 Plugins 页面，使用 **Add plugin**，填入仓库 `zhilincom/dsh-workspace-hidden` 或本仓库所在目录；
-2. 启用后**重新加载页面**（Ctrl+R 或重开窗口）；
+2. 启用后按页面提示重启 DSH；
 3. 侧栏底部出现“管理隐藏的工作区”按钮即安装成功。
 
-也可以手动在 profile 的 `package.json` 中以 `link:` 依赖添加本包，并将包名写入 `dsh.profile.bundles` 列表，效果相同。
+界面安装只作用于当前运行的 profile。
+
+本地开发时，也可以把本目录以 `link:` 依赖装入 profile（同样会自动加入 `dsh.profile.bundles`）：
+
+```bash
+dsh plugin --profile desktop add "link:/path/to/dsh-workspace-hidden"
+```
 
 ## 使用
 
