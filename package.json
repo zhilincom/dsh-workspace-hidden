@@ -1,0 +1,46 @@
+{
+  "name": "dsh-workspace-hidden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "在 DSH Web 侧栏中隐藏工作区（纯显示层，不删除工作区与会话）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhilincom/dsh-workspace-hidden.git"
+  },
+  "homepage": "https://github.com/zhilincom/dsh-workspace-hidden",
+  "bugs": {
+    "url": "https://github.com/zhilincom/dsh-workspace-hidden/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "workspace",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}
