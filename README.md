@@ -16,13 +16,24 @@
 ## 兼容性
 
 - 面向 DeepSeek Harness `0.2.3-alpha.2` 的客户端契约与侧栏 DOM 编写；
+- 兼容范围已在 `package.json` 的 `engines.dsh` 中声明（`>=0.2.3-alpha.2 <0.3.0`），供 dsh.so 的 L3 等级解析；DSH 大版本升级时需同步调整该范围；
 - 依赖侧栏行锚点 `data-row-key`（`workspace:<id>` / `session:<id>` / `overflow:<key>`）与 `sidebar.footer.action`、`shell.overlay`、`contextMenus` 等插槽，均为该版本内部约定，**DSH 升级后可能失效**；
 - 仅验证了桌面版 Web UI（Desktop profile）。
 
 ## 安装
 
-1. 打开 DSH 的 Plugins 页面，使用 **Add plugin** 添加本仓库所在目录；
-2. 启用后**重新加载页面**（Ctrl+R 或重开窗口），插件在页面加载时注入；
+### 命令行安装（推荐）
+
+```bash
+dsh plugin add "github:zhilincom/dsh-workspace-hidden"
+```
+
+安装后**重新加载页面**（Ctrl+R 或重开窗口），插件在页面加载时注入。
+
+### 界面安装
+
+1. 打开 DSH 的 Plugins 页面，使用 **Add plugin**，填入仓库 `zhilincom/dsh-workspace-hidden` 或本仓库所在目录；
+2. 启用后**重新加载页面**（Ctrl+R 或重开窗口）；
 3. 侧栏底部出现“管理隐藏的工作区”按钮即安装成功。
 
 也可以手动在 profile 的 `package.json` 中以 `link:` 依赖添加本包，并将包名写入 `dsh.profile.bundles` 列表，效果相同。
